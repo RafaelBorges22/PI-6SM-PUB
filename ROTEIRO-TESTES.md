@@ -146,9 +146,8 @@ cd backend; .\gradlew.bat bootRun         # API em http://localhost:8085
 
 | Artefato | Uso |
 |---|---|
-| `PI_diagramas/Planilha_Teste_Sistema_UC01_SmartParking.xlsx` | Casos de teste de sistema do UC01 |
 | `documentation/CollectionPostman.json` | Coleção Postman para testar a API manualmente |
-| `scripts/simular-sensor.ps1` | Simula o ESP32 publicando no MQTT (ver `iot/CONEXAO-IOT.md`) |
+| `scripts/simular-sensor.ps1` | Simula o ESP32 publicando no MQTT |
 | Seção 38 do `Smart_Parking_PI.md` | Matriz de testes (colunas Web, Mobile e Desktop) |
 | Swagger | `http://localhost:8085/swagger-ui.html` |
 

@@ -5,7 +5,7 @@
 #   docker compose --profile app up -d --build  -> tudo: infra + API + frontend Web
 #
 # Portas e senhas podem ser trocadas no arquivo .env (copie de .env.example).
-# Guia completo: EXECUCAO-SALA-DE-AULA.md
+# Guia completo: README.md
 
 services:
   postgres:

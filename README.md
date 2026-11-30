@@ -1,44 +1,74 @@
 # 🚗 Smart Parking — Sistema Inteligente de Estacionamento
 
-| |                                                                           |
-|---|---------------------------------------------------------------------------|
-| **Projeto** | Smart Parking — Sistema Inteligente de Estacionamento                     |
-| **Grupo** | `Rafael Mascarenhas Borges` `Guilherme Souza Alves`                       |
+| | |
+|---|---|
+| **Projeto** | Smart Parking — Sistema Inteligente de Estacionamento |
+| **Grupo** | Grupo Smart Parking — Rafael Mascarenhas Borges e Guilherme Souza Alves |
 | **Disciplina** | Laboratório de Desenvolvimento Multiplataforma — FATEC (DSM, 6º semestre) |
-| **Repositório** | <https://github.com/RafaelBorges22/PI-6SM-PUB>                                |
+| **Repositório** | <https://github.com/RafaelBorges22/PI-6SM-PUB> |
 
+---
+
+## Integrantes e responsabilidades
+
+Cada integrante ficou responsável por **duas entidades**, implementadas de ponta a ponta:
+entidade JPA, repositório (com JPQL `LIKE`), DTOs, mapper, serviço, controller REST e a
+tela de lista + formulário no frontend. A autoria de cada parte aparece no histórico Git.
+
+| Integrante | Entidades | Também implementou |
+|---|---|---|
+| **Rafael Mascarenhas Borges** | `Usuario`, `Dispositivo` | Autenticação JWT (`/signin`, `/signup`, `AuthService`, `LoginScreen`), consumo das leituras MQTT (`LeituraSensorService`, entidade de apoio `Medicao`, `MedicoesScreen`), firmware do ESP32, infraestrutura Docker, testes unitários e relatório JaCoCo |
+| **Guilherme Souza Alves** | `Bloco`, `Vaga` | Dashboard de ocupação (`DashboardService`, `DashboardScreen`) |
+
+Arquivos de cada entidade:
+
+| Entidade | Backend (`backend/src/main/kotlin/br/com/smartparking/api/`) | Frontend (`frontend/composeApp/src/commonMain/kotlin/br/com/smartparking/app/`) |
+|---|---|---|
+| `Usuario` (Rafael) | `domain/Usuario.kt`, `repository/UsuarioRepository.kt`, `web/dto/UsuarioDtos.kt`, `mapper/UsuarioMapper.kt`, `service/UsuarioService.kt`, `web/UsuarioController.kt` | `model/DispositivoUsuarioModels.kt`, `ui/UsuariosScreen.kt` |
+| `Dispositivo` (Rafael) | `domain/Dispositivo.kt`, `repository/DispositivoRepository.kt`, `web/dto/DispositivoDtos.kt`, `mapper/DispositivoMapper.kt`, `service/DispositivoService.kt`, `web/DispositivoController.kt` | `model/DispositivoUsuarioModels.kt`, `ui/DispositivosScreen.kt` |
+| `Bloco` (Guilherme) | `domain/Bloco.kt`, `repository/BlocoRepository.kt`, `web/dto/BlocoDtos.kt`, `mapper/BlocoMapper.kt`, `service/BlocoService.kt`, `web/BlocoController.kt` | `model/BlocoVagaModels.kt`, `ui/BlocosScreen.kt` |
+| `Vaga` (Guilherme) | `domain/Vaga.kt`, `repository/VagaRepository.kt`, `web/dto/VagaDtos.kt`, `mapper/VagaMapper.kt`, `service/VagaService.kt`, `web/VagaController.kt` | `model/BlocoVagaModels.kt`, `ui/VagasScreen.kt` |
+
+---
 
 ## O que a aplicação faz
 
 Em estacionamentos de shoppings, faculdades e empresas, o motorista perde tempo
-circulando atrás de uma vaga livre e a administração não sabe, em tempo real, quantas
+circulando atrás de uma vaga livre, e a administração não sabe em tempo real quantas
 vagas estão ocupadas, quais setores lotam primeiro ou se algum sensor parou de responder.
 
 O Smart Parking resolve isso com um sensor ultrassônico (HC-SR04) ligado a um ESP32 em
-cada vaga. O ESP32 publica o estado da vaga (livre/ocupada) via MQTT; o backend consome
-essas mensagens, atualiza a vaga e guarda o histórico de medições. Os aplicativos Mobile,
-Web e Desktop — um único código em Kotlin Multiplatform — mostram o mapa de vagas por
-bloco, o dashboard de ocupação e permitem administrar blocos, vagas, dispositivos e
-usuários. As melhorias trazidas são:
+cada vaga. O ESP32 mede a distância até o veículo e publica o estado da vaga
+(livre/ocupada) via MQTT. O backend consome essas mensagens, atualiza a vaga e guarda o
+histórico de medições. Os aplicativos Mobile, Web e Desktop, feitos com um único código em
+Kotlin Multiplatform, mostram o mapa de vagas por bloco e o dashboard de ocupação, e
+permitem administrar blocos, vagas, dispositivos e usuários.
 
-- ocupação visível em tempo real, por bloco e por tipo de vaga (PCD, idoso, moto);
+Melhorias que a solução traz:
+
+- ocupação visível em tempo real, por bloco e por tipo de vaga (normal, PCD, idoso, moto);
 - detecção de sensores offline pela data da última comunicação;
 - controle de acesso por perfil (ADMIN administra, USER apenas consulta);
-- histórico de medições para análise de uso do estacionamento.
+- histórico de medições para analisar o uso do estacionamento.
 
 ```text
-Veículo → HC-SR04 → ESP32 → MQTT → Mosquitto → Spring Boot → PostgreSQL → API REST → Mobile / Web / Desktop
+Veículo → HC-SR04 → ESP32 → MQTT → Broker → Spring Boot → PostgreSQL → API REST → Mobile / Web / Desktop
 ```
+
+---
 
 ## Tecnologias utilizadas
 
 | Camada | Tecnologias |
 |---|---|
-| Backend | Kotlin 2.2, Spring Boot 3.5 (Spring Web, Spring Data JPA, Validation, Spring Security), JWT (jjwt 0.12), Flyway, springdoc-openapi (Swagger) |
+| Backend | Kotlin 2.2, Spring Boot 3.5 (Spring Web, Spring Data JPA, Validation, Spring Security), JWT (jjwt 0.12), Flyway, springdoc-openapi (Swagger), Eclipse Paho (cliente MQTT) |
 | Banco de dados | PostgreSQL 16 (H2 em memória nos testes) |
 | Frontend | Kotlin Multiplatform + Compose Multiplatform (Android, Desktop/JVM e Web/Wasm), Ktor Client, kotlinx.serialization |
-| IoT | ESP32 em C++ (PlatformIO), sensor HC-SR04, MQTT (Eclipse Paho + Mosquitto) |
-| Infra | Docker Compose, Gradle |
+| IoT | ESP32 DevKit V1 em C++ (Arduino IDE), sensor HC-SR04, bibliotecas PubSubClient e ArduinoJson, broker MQTT (Mosquitto ou HiveMQ público) |
+| Testes | JUnit 5, Spring Boot Test, Spring Security Test, JaCoCo (cobertura) |
+| Infra | Docker Compose, Gradle (wrapper incluído) |
+
+---
 
 ## Camadas da arquitetura
 
@@ -46,40 +76,49 @@ Veículo → HC-SR04 → ESP32 → MQTT → Mosquitto → Spring Boot → Postgr
 
 | Camada | Pasta | Conteúdo |
 |---|---|---|
-| Entidades (modelo JPA) | `domain/` | `Bloco`, `Vaga`, `Dispositivo`, `Usuario`, `Medicao`, enums |
-| Repositórios | `repository/` | interfaces `JpaRepository` com consultas JPQL `LIKE` |
+| Entidades (modelo JPA) | `domain/` | `Bloco`, `Vaga`, `Dispositivo`, `Usuario`, `Medicao` e enums |
+| Repositórios | `repository/` | interfaces `JpaRepository` com consultas JPQL `LIKE` (`buscarPorNome`, `buscarPorObservacao`, `buscarPorNomeDoDispositivo`) |
 | DTOs | `web/dto/` | `XxxRequest` (entrada, com Bean Validation) e `XxxResponse` (saída) |
 | Mappers | `mapper/` | `BlocoMapper`, `VagaMapper`, `DispositivoMapper`, `UsuarioMapper` (DTO ↔ entidade) |
-| Serviços | `service/` | regras de negócio e CRUD (criar, listar, buscar por id, atualizar, remover) |
-| Controllers REST | `web/` | `BlocoController`, `VagaController`, `DispositivoController`, `UsuarioController`, `AuthController` |
-| Segurança | `security/` | `JwtUtil` (gera/valida token), `JwtAuthenticationFilter`, `SecurityConfig` (PasswordEncoder, SecurityFilterChain, regras de autorização) |
-| Configuração | `config/` | seed de usuários, OpenAPI |
-| Integração IoT | `mqtt/` | assinante MQTT e processamento das leituras |
+| Serviços | `service/` | regras de negócio e CRUD (criar, listar, buscar por id, atualizar, remover), dashboard e monitor de sensores offline |
+| Controllers REST | `web/` | `BlocoController`, `VagaController`, `DispositivoController`, `UsuarioController`, `AuthController`, `DashboardController` |
+| Segurança | `security/` | `JwtUtil` (gera e valida o token), `JwtAuthenticationFilter`, `SecurityConfig` (PasswordEncoder, SecurityFilterChain, regras de autorização) |
+| Integração IoT | `mqtt/` | assinante MQTT (`MqttSubscriber`) e processamento das leituras (`LeituraSensorService`) |
+| Configuração | `config/` | seed de usuários (`DataSeeder`), OpenAPI, agendamento |
 | Erros | `common/` + `web/GlobalExceptionHandler.kt` | corpo padrão de erro |
-| Migrations | `src/main/resources/db/migration/` | scripts Flyway |
+| Migrations | `backend/src/main/resources/db/migration/` | scripts Flyway (schema e dados iniciais) |
 
 ### Frontend — `frontend/composeApp/src/`
 
 | Camada | Pasta | Conteúdo |
 |---|---|---|
-| Modelos (entidades) | `commonMain/.../app/model/` | `Bloco`, `Vaga`, `Dispositivo`, `Usuario` e DTOs |
-| Dados / API | `commonMain/.../app/data/` | `SmartParkingApi` (cliente REST), `AppStore` (estado) |
-| Telas (UI) | `commonMain/.../app/ui/` | telas de lista + formulário de cada entidade (botões **Gravar** e **Limpar Campos**), login, dashboard |
-| Plataformas | `androidMain/`, `desktopMain/`, `wasmJsMain/` | ponto de entrada de cada alvo |
+| Modelos (entidades) | `commonMain/kotlin/br/com/smartparking/app/model/` | `BlocoVagaModels.kt`, `DispositivoUsuarioModels.kt` (entidades e DTOs) |
+| Dados / API | `commonMain/kotlin/br/com/smartparking/app/data/` | `SmartParkingApi` (cliente REST com Ktor), `AppStore` (estado da aplicação) |
+| Telas (UI) | `commonMain/kotlin/br/com/smartparking/app/ui/` | login, dashboard e telas de lista + formulário de cada entidade (botões **Gravar** e **Limpar Campos**) |
+| Plataformas | `androidMain/`, `desktopMain/`, `wasmJsMain/` | ponto de entrada e endereço padrão da API de cada alvo |
+
+### IoT — `iot/arduino-ide/esp32-vaga/`
+
+| Arquivo | Conteúdo |
+|---|---|
+| `esp32-vaga.ino` | leitura do HC-SR04, conexão Wi-Fi e MQTT, envio da leitura em JSON e LED de status |
+| `config.h` | o que muda de uma instalação para outra: Wi-Fi, broker, tópico, pinos e limite de distância |
+
+---
 
 ## Atendimento à avaliação (AV1)
 
 | Item | Onde |
 |---|---|
 | 1a — 2 entidades por integrante, ≥ 5 campos, ≥ 3 tipos, `@Column(length)` | `domain/` — ex.: `Bloco` (String, Int, Boolean), `Vaga` (Int, Double, String), `Dispositivo` (String, LocalDate, LocalDateTime), `Usuario` (String, Boolean, LocalDateTime) |
-| 1b — JPQL com `LIKE` em cada repositório | `repository/Repositories.kt` (`buscarPorNome`, `buscarPorObservacao`, `buscarPorNomeDoDispositivo`); rotas `GET /api/<recurso>/buscar` |
+| 1b — JPQL com `LIKE` em cada repositório | `repository/BlocoRepository.kt`, `VagaRepository.kt`, `DispositivoRepository.kt`, `UsuarioRepository.kt`, `MedicaoRepository.kt`; rotas `GET /api/<recurso>/buscar` |
 | 1c — Serviços com CRUD | `service/` |
 | 1d — Controllers GET (todos / por id), POST, PUT, DELETE | `web/` |
 | 1e — `/signin` e `/signup` com JWT | `web/AuthController.kt` → `POST /api/auth/signin`, `POST /api/auth/signup` |
 | 1f — Utilitário JWT + Spring Security | `security/JwtUtil.kt`, `security/JwtAuthenticationFilter.kt`, `security/SecurityConfig.kt` |
 | 1g — DTO de request e response + mapper | `web/dto/`, `mapper/` |
 | 1h — ≥ 2 regras de Bean Validation por DTO de request | `web/dto/` (`@NotBlank`, `@Size`, `@Email`, `@Min`, `@PositiveOrZero`, `@DecimalMin`, `@PastOrPresent`, `@Pattern`...) |
-| 2a — Entidades no frontend (≥ 5 propriedades, ≥ 2 tipos) | `frontend/.../model/Models.kt` |
+| 2a — Entidades no frontend (≥ 5 propriedades, ≥ 2 tipos) | `frontend/.../model/BlocoVagaModels.kt`, `DispositivoUsuarioModels.kt` |
 | 2b — Formulário por entidade com **Gravar** e **Limpar Campos** | `frontend/.../ui/BlocosScreen.kt`, `VagasScreen.kt`, `DispositivosScreen.kt`, `UsuariosScreen.kt` (componente `DialogoFormulario` em `Componentes.kt`) |
 
 ---
@@ -87,218 +126,199 @@ Veículo → HC-SR04 → ESP32 → MQTT → Mosquitto → Spring Boot → Postgr
 ## Estrutura do repositório
 
 ```text
-PI-6SM/
-├── backend/              API REST em Spring Boot + Kotlin (CRUDs, JWT, consumidor MQTT)
-├── frontend/             Kotlin Multiplatform: um código-fonte para Mobile, Web e Desktop
-├── iot/esp32-vaga/       Firmware C++ do ESP32 com o sensor HC-SR04 (PlatformIO)
-├── iot/arduino-ide/      Mesmo firmware, pronto para abrir na Arduino IDE
-├── infra/mosquitto/      Configuração do broker MQTT
-├── scripts/              Simulador de sensor e automação para subir o app Mobile
-├── docs/                 API, checklist da avaliação e roteiro de apresentação
-├── docker-compose.yml    PostgreSQL + Mosquitto (+ API e Web com --profile app)
-└── .env.example          Portas e variáveis do docker compose
+PI-6SM-PUB/
+├── backend/                   API REST em Spring Boot + Kotlin (CRUDs, JWT, consumidor MQTT)
+├── frontend/                  Kotlin Multiplatform: um código-fonte para Mobile, Web e Desktop
+├── iot/arduino-ide/esp32-vaga/  Firmware do ESP32 com o sensor HC-SR04 (Arduino IDE)
+├── infra/mosquitto/           Configuração do broker MQTT
+├── scripts/                   Simulador de sensor, ponte HTTP→MQTT e subida do app Mobile
+├── documentation/             Collections do Postman
+├── docker-compose.yml         PostgreSQL + Mosquitto (+ API e frontend Web com --profile app)
+├── .env.example               Portas e variáveis do docker compose
+└── ROTEIRO-TESTES.md          Roteiro dos testes
 ```
-
----
-
-## Pré-requisitos
-
-| Ferramenta | Versão | Para quê |
-|---|---|---|
-| JDK | 21 | Backend e frontends |
-| Docker Desktop | atual | PostgreSQL e Mosquitto |
-| Android Studio / SDK | API 35+ | Aplicativo Mobile (o AVD usado no projeto é API 36) |
-| PlatformIO ou Arduino IDE | atual | Gravar o firmware no ESP32 |
-
-O Gradle não precisa ser instalado: cada projeto traz o seu wrapper (`gradlew`).
-
-Para o Mobile, o SDK do Android precisa ter os pacotes **platform-tools** (`adb`) e
-**emulator**, e pelo menos um AVD criado em *Tools > Device Manager*. O script de
-subida procura o SDK em `ANDROID_HOME`, depois `ANDROID_SDK_ROOT`, e por último em
-`%LOCALAPPDATA%\Android\Sdk`.
-
----
-
-## Portas usadas
-
-| Porta | Serviço | Onde muda |
-|---|---|---|
-| **8085** | API REST do backend | `SERVER_PORT` ou `backend/src/main/resources/application.yml` |
-| 5432 | PostgreSQL | `POSTGRES_PORT` no `docker compose` |
-| 1883 | Mosquitto (MQTT) | `infra/mosquitto/` |
-| 5554 / 5555 | Console e adb do emulador Android | fixas, do emulador |
-
-> **Atenção à porta da API.** O padrão do projeto é **8085**, e todo o repositório
-> já aponta para ela — inclusive o campo de endereço na tela de login dos frontends
-> e os exemplos em [`docs/API.md`](docs/API.md). Se o login falhar com erro de
-> conexão, confira a porta no campo antes de qualquer outra investigação. Para
-> rodar em outra porta, suba o backend com `$env:SERVER_PORT = "8080"`.
 
 ---
 
 ## Instalação, execução e acesso
 
-> **Em sala de aula, com o kit físico:** tudo (API, frontend Web, banco e broker) sobe em
-> containers com `docker compose --profile app up -d --build`, e o ESP32 é gravado pela
-> Arduino IDE. Passo a passo e variáveis que mudam de máquina para máquina (porta COM,
-> IP do broker, Wi-Fi, portas): [`EXECUCAO-SALA-DE-AULA.md`](EXECUCAO-SALA-DE-AULA.md).
+### Pré-requisitos
 
-### 1. Infraestrutura
+| Ferramenta | Versão | Para quê |
+|---|---|---|
+| Docker Desktop | atual | PostgreSQL, Mosquitto e, na opção A, também a API e o frontend Web |
+| JDK | 21 | Backend fora do Docker e frontends Desktop/Mobile |
+| Android Studio / SDK | API 35+ | Aplicativo Mobile (o AVD usado no projeto é API 36) |
+| Arduino IDE | 2.x | Gravar o firmware no ESP32 |
+
+O Gradle não precisa ser instalado: cada projeto traz o seu wrapper (`gradlew`).
+
+```bash
+git clone https://github.com/RafaelBorges22/PI-6SM-PUB.git
+cd PI-6SM-PUB
+```
+
+### Portas usadas
+
+| Porta | Serviço | Onde muda |
+|---|---|---|
+| **8085** | API REST do backend | `API_PORT` no `.env` (Docker) ou `SERVER_PORT` (fora do Docker) |
+| 8080 | Frontend Web (Docker) | `WEB_PORT` no `.env` |
+| 5432 | PostgreSQL | `POSTGRES_PORT` no `.env` |
+| 1883 | Mosquitto (MQTT) | `MQTT_PORT` no `.env` |
+| 5554 / 5555 | Console e adb do emulador Android | fixas, do emulador |
+
+O `.env` é opcional: sem ele valem os padrões acima. Para mudar algo, copie o modelo
+(`copy .env.example .env` no Windows, `cp .env.example .env` no Linux/macOS) e edite.
+
+### Opção A — Tudo no Docker (mais rápida)
+
+```bash
+docker compose --profile app up -d --build
+```
+
+Sobe PostgreSQL, Mosquitto, a API e o frontend Web. A primeira execução compila o
+projeto dentro dos containers e leva de 10 a 15 minutos; as próximas, segundos.
+
+| Serviço | Endereço |
+|---|---|
+| Frontend Web | <http://localhost:8080> |
+| API REST | <http://localhost:8085> |
+| Swagger (documentação interativa) | <http://localhost:8085/swagger-ui.html> |
+
+Para parar: `docker compose --profile app down` (mantém os dados) ou
+`docker compose --profile app down -v` (apaga o banco e volta ao estado inicial).
+
+### Opção B — Backend e frontends pelo Gradle
+
+**1. Infraestrutura**
 
 ```bash
 docker compose up -d
 ```
 
-Sobe o PostgreSQL em `localhost:5432` (banco/usuário/senha `smartparking`) e o
-Mosquitto em `localhost:1883`.
+Sem `--profile app` sobem só o PostgreSQL (`localhost:5432`, banco/usuário/senha
+`smartparking`) e o Mosquitto (`localhost:1883`).
 
-Se a porta 5432 já estiver ocupada por um PostgreSQL local:
-
-```bash
-POSTGRES_PORT=5433 docker compose up -d
-# e suba o backend apontando para ela:
-DB_URL=jdbc:postgresql://127.0.0.1:5433/smartparking ./gradlew bootRun
-```
-
-Use `127.0.0.1` e não `localhost` na `DB_URL` — no Windows com Docker Desktop,
-`localhost` resolve `::1` primeiro e trava o handshake do Postgres.
-
-### 2. Backend
+**2. Backend**
 
 ```bash
 cd backend
 ./gradlew bootRun          # Windows: .\gradlew.bat bootRun
 ```
 
-A API sobe em <http://localhost:8085>. Na primeira execução o Flyway cria o schema,
-insere 3 blocos, 12 vagas e 4 dispositivos, e o `DataSeeder` cria os usuários:
+A API sobe em <http://localhost:8085>. Na primeira execução o Flyway cria o schema e
+insere 3 blocos, 12 vagas e 4 dispositivos.
 
-| Email | Senha | Perfil |
-|---|---|---|
-| `admin@smartparking.com` | `123456` | ADMIN |
-| `user@smartparking.com` | `123456` | USER |
+Se a porta 5432 já estiver ocupada por um PostgreSQL local, suba o banco na 5433 e
+aponte o backend para ela (use `127.0.0.1`, não `localhost`; veja
+[Solução de problemas](#solução-de-problemas)):
 
-> Essas senhas são de laboratório. Troque-as antes de qualquer uso real.
+```bash
+POSTGRES_PORT=5433 docker compose up -d
+DB_URL=jdbc:postgresql://127.0.0.1:5433/smartparking ./gradlew bootRun
+```
 
-Documentação interativa: <http://localhost:8085/swagger-ui.html>
-
-### 3. Frontends
-
-Todos partem do mesmo código em `frontend/composeApp/src/commonMain`.
+**3. Frontends** — todos partem do mesmo código em `frontend/composeApp/src/commonMain`:
 
 ```bash
 cd frontend
-
 ./gradlew :composeApp:run                          # Desktop
 ./gradlew :composeApp:wasmJsBrowserDevelopmentRun  # Web (abre no navegador)
-./gradlew :composeApp:assembleDebug                # Mobile (APK em composeApp/build/outputs/apk/debug)
-./gradlew :composeApp:installDebug                 # Mobile (instala direto no emulador aberto)
+./gradlew :composeApp:assembleDebug                # Mobile: gera o APK em composeApp/build/outputs/apk/debug
+./gradlew :composeApp:installDebug                 # Mobile: instala no emulador já aberto
 ```
 
-#### Abrir o emulador (pré-requisito do `installDebug`)
+### Mobile no emulador, em um comando (Windows)
 
-`installDebug` só instala em um device já conectado — sem isso ele falha com
-`No connected devices!`. Já `assembleDebug` passa mesmo sem emulador, porque só gera o
-APK. Para subir o emulador, um comando — **execute no PowerShell**, não no Prompt de
-Comando (`cmd.exe`): o operador de chamada `&` e a sintaxe `$env:` são do PowerShell e
-o `cmd` não entende nenhum dos dois.
-
-Comando para executar diretamente no emulador caso não funcione o passo anterior
-```powershell
-& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd SmartParking_API36
-```
-
-Deixe essa janela aberta e rode o `installDebug` em outro terminal. Confira antes com
-`adb devices`: precisa aparecer `emulator-5554  device` (se vier `offline`, o Android
-ainda está bootando). O caminho vale para o SDK padrão do Android Studio; se o seu SDK
-estiver em outro lugar, use `$env:ANDROID_HOME` no lugar de `$env:LOCALAPPDATA\Android\Sdk`,
-e veja os AVDs disponíveis com `emulator -list-avds`.
-
-#### Endereço da API na tela de login
-
-O campo de endereço fica na própria tela de login e vale para os três frontends:
-
-| Onde o app roda | Endereço da API |
-|---|---|
-| Emulador Android | `http://10.0.2.2:8085` |
-| Desktop (`jvm`) e Web (`wasmJs`) | `http://localhost:8085` |
-| Celular físico na mesma rede | `http://SEU-IP:8085` (veja com `ipconfig`) |
-
-Duas regras que economizam tempo:
-
-- **Sem `/api` no final.** O cliente já monta os caminhos (`SmartParkingApi.kt` chama
-  `${baseUrl}/api/auth/signin`). Com `/api` no campo, a chamada vira `/api/api/...` e
-  responde 404.
-- **`10.0.2.2` é o host visto de dentro do emulador.** `localhost` lá dentro aponta
-  para o próprio Android, não para a sua máquina.
-
-O campo já vem preenchido com a porta **8085**, definida em `Plataforma.android.kt`,
-`Plataforma.desktop.kt` e `Plataforma.wasmJs.kt`. Se você subir o backend em outra
-porta, corrija o campo na tela de login ou ajuste esses três arquivos.
-
-Em celular físico, além do IP, o Firewall do Windows precisa liberar a porta 8085 para
-entrada. O tráfego HTTP puro já está liberado no app (`usesCleartextTraffic="true"` no
-`AndroidManifest.xml`).
-
-#### Mobile no emulador, em um comando (Windows)
-
-O script `scripts/subir-mobile.ps1` faz a sequência inteira: acha o SDK, escolhe o AVD,
-avisa se a API não está no ar, sobe o emulador, espera o Android bootar, compila,
-instala o APK e abre o app.
+O script `scripts/subir-mobile.ps1` faz a sequência inteira: acha o Android SDK, escolhe
+o AVD, avisa se a API não está no ar, sobe o emulador, espera o Android iniciar, compila,
+instala o APK e abre o app. A API precisa estar no ar antes (opção A ou B).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\subir-mobile.ps1
 ```
-
-O `-ExecutionPolicy Bypass` é necessário porque a política padrão do Windows
-(`Restricted`) recusa scripts `.ps1`. Para poder chamar `.\scripts\subir-mobile.ps1`
-direto, libere uma vez só para o seu usuário:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-Parâmetros:
 
 | Parâmetro | Para quê |
 |---|---|
 | `-Avd SmartParking_API36` | Escolhe o emulador. Sem ele, usa o primeiro da lista (`emulator -list-avds`). |
 | `-PortaBackend 8080` | Porta que o script checa antes de instalar. Padrão: 8085. |
 | `-PularBackendCheck` | Instala sem reclamar que a API está fora do ar. |
-| `-ReaproveitarSnapshot` | Sobe pelo snapshot (quick boot), ~30s mais rápido. |
+| `-ReaproveitarSnapshot` | Sobe pelo snapshot (quick boot), ~30 s mais rápido. |
 | `-TimeoutBootSegundos 300` | Aumenta a espera do boot em máquina lenta. |
 
-É seguro reexecutar: se o emulador já estiver aberto e saudável, ele é reaproveitado;
-se estiver travado em `offline`, o script derruba e sobe de novo.
+O SDK precisa ter os pacotes **platform-tools** (`adb`) e **emulator** e pelo menos um AVD
+criado em *Tools > Device Manager*. O script procura o SDK em `ANDROID_HOME`, depois em
+`ANDROID_SDK_ROOT` e por último em `%LOCALAPPDATA%\Android\Sdk`. É seguro reexecutar: um
+emulador saudável é reaproveitado, e um travado em `offline` é derrubado e sobe de novo.
 
-Por padrão o emulador sobe em **boot frio**, ignorando o snapshot `default_boot`. Custa
-uns 30s a mais e evita o travamento descrito em [Solução de problemas](#solução-de-problemas).
-
-O script não gerencia a infra nem o backend — suba os dois antes, em outro terminal:
+Para abrir o emulador à mão (no PowerShell, não no `cmd`):
 
 ```powershell
-docker compose up -d
-cd backend; .\gradlew bootRun
+& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd SmartParking_API36
 ```
 
-### 4. ESP32
+Confira com `adb devices`: precisa aparecer `emulator-5554  device`. Se vier `offline`, o
+Android ainda está iniciando.
 
-1. Abra `iot/esp32-vaga/` no PlatformIO.
-2. Edite `src/config.h` com o SSID/senha do Wi-Fi, o IP do broker e o `DEVICE_ID`/`MQTT_TOPIC`
-   correspondentes ao dispositivo cadastrado na API.
-3. Ligue o HC-SR04: `TRIG` no GPIO 5, `ECHO` no GPIO 18 (via divisor de tensão para 3,3 V),
-   `VCC` em 5 V e `GND` no comum.
-4. `pio run -t upload && pio device monitor`.
+### Acesso
 
-Na Arduino IDE, abra `iot/arduino-ide/esp32-vaga/esp32-vaga.ino` e escolha a porta COM do
-kit em *Ferramentas > Porta* — detalhes em [`EXECUCAO-SALA-DE-AULA.md`](EXECUCAO-SALA-DE-AULA.md).
+Usuários criados na primeira execução pelo `DataSeeder`:
 
-### 5. Sem a placa em mãos
+| Email | Senha | Perfil |
+|---|---|---|
+| `admin@smartparking.com` | `123456` | ADMIN (administra tudo) |
+| `user@smartparking.com` | `123456` | USER (apenas consulta) |
 
-O simulador publica o mesmo payload que o ESP32 publicaria:
+> Essas senhas são de laboratório. Troque-as antes de qualquer uso real.
+
+A tela de login tem o campo **Endereço da API**, que já vem preenchido para cada plataforma:
+
+| Onde o app roda | Endereço da API |
+|---|---|
+| Desktop e Web | `http://localhost:8085` |
+| Emulador Android | `http://10.0.2.2:8085` (o host visto de dentro do emulador) |
+| Celular físico na mesma rede | `http://SEU-IP:8085` (veja com `ipconfig`; libere a porta 8085 no firewall) |
+
+O endereço vai **sem** `/api` no final: o cliente já monta os caminhos, e com `/api` a
+chamada vira `/api/api/...` e responde 404. Logo após o boot do emulador, o primeiro login
+pode dar `Socket timeout` enquanto a rede do Android sobe; espere alguns segundos e tente
+de novo.
+
+### ESP32 (kit físico)
+
+1. Na Arduino IDE, instale a placa **esp32 by Espressif Systems** e as bibliotecas
+   **PubSubClient** e **ArduinoJson** (7.x).
+2. Abra `iot/arduino-ide/esp32-vaga/esp32-vaga.ino` (o `config.h` precisa estar na mesma pasta).
+3. Edite `config.h`: Wi-Fi 2,4 GHz (`WIFI_SSID`, `WIFI_PASSWORD`), broker (`MQTT_BROKER`) e
+   `DEVICE_ID`/`VAGA_ID`/`MQTT_TOPIC` iguais ao dispositivo cadastrado na API.
+4. Monte o circuito: `TRIG` no GPIO 5, `ECHO` no GPIO 18 **pelo divisor de tensão 1 kΩ/2 kΩ**
+   (o ECHO sai em 5 V e o GPIO aceita 3,3 V), LED com resistor de 100 Ω no GPIO 19,
+   `VCC` do sensor em 5 V (VIN) e `GND` no comum.
+5. Escolha a placa **ESP32 Dev Module** e a porta COM do kit em *Ferramentas*, grave e abra
+   o Monitor Serial (115200).
+
+Distância até o limite (`LIMITE_OCUPADA_CM`) → vaga **OCUPADA** (LED apagado); acima dele
+→ **LIVRE** (LED aceso).
+
+Rede do ESP32:
+
+- O ESP32 é outro dispositivo na rede e não enxerga o `localhost` do PC. Com o Mosquitto
+  local, use em `MQTT_BROKER` o IPv4 do PC (`ipconfig`), deixe PC e ESP32 na mesma rede
+  2,4 GHz e libere a porta 1883 no firewall (PowerShell como administrador):
+  `New-NetFirewallRule -DisplayName "Mosquitto MQTT 1883" -Direction Inbound -Protocol TCP -LocalPort 1883 -Action Allow`.
+- Sem permissão para o firewall, use o broker público `broker.hivemq.com`: no `.env`,
+  `MQTT_BROKER=tcp://broker.hivemq.com:1883`, `MQTT_TOPICO=spk-SEUPREFIXO/vaga/+` e
+  `MQTT_CLIENT_ID=spk-SEUPREFIXO-backend`; no `config.h`, `MQTT_BROKER "broker.hivemq.com"` e
+  `MQTT_TOPIC "spk-SEUPREFIXO/vaga/01"`. ESP32 e API passam a fazer só conexões de saída.
+- O tópico do ESP32 precisa casar com o `MQTT_TOPICO` assinado pela API.
+
+### Sem a placa em mãos
+
+O simulador publica no Mosquitto local o mesmo payload que o ESP32 publicaria:
 
 ```bash
-./scripts/simular-sensor.sh              # alterna LIVRE/OCUPADA na vaga 01 a cada 5s
+./scripts/simular-sensor.sh              # alterna LIVRE/OCUPADA na vaga 01 a cada 5 s
 ./scripts/simular-sensor.sh ocupada      # uma única leitura OCUPADA
 ```
 
@@ -334,11 +354,16 @@ reassina o tópico.
 ## Testes
 
 ```bash
-cd backend && ./gradlew test
+cd backend && ./gradlew test          # Windows: .\gradlew.bat test
 ```
 
-44 testes de integração cobrindo os 4 CRUDs, `/signin` e `/signup`, as buscas `LIKE`, autenticação/autorização JWT e o consumo das
-mensagens MQTT. Rodam sobre H2 em memória e não precisam de Docker.
+76 casos de teste (`@Test`) entre testes de integração e de unidade: os 4 CRUDs, `/signin` e
+`/signup`, as buscas `LIKE`, autenticação e autorização JWT, o consumo das mensagens MQTT e o
+monitor de sensores offline. Rodam sobre H2 em memória e não precisam de Docker. Ao final, o
+JaCoCo gera o relatório de cobertura em `backend/build/reports/jacoco/test/html/index.html`.
+
+As collections do Postman usadas nos testes da API estão em `documentation/`, e o roteiro
+dos testes está em [`ROTEIRO-TESTES.md`](ROTEIRO-TESTES.md).
 
 ---
 
@@ -416,6 +441,6 @@ rode `docker compose up -d` e reinicie o backend.
 
 ## Documentação adicional
 
-- [`docs/API.md`](docs/API.md) — endpoints, payloads e exemplos com `curl`
-- [`docs/CHECKLIST.md`](docs/CHECKLIST.md) — situação de cada item exigido na avaliação
-- [`docs/ROTEIRO-APRESENTACAO.md`](docs/ROTEIRO-APRESENTACAO.md) — passo a passo da demonstração
+- Swagger da API (com a aplicação no ar): <http://localhost:8085/swagger-ui.html>
+- [`ROTEIRO-TESTES.md`](ROTEIRO-TESTES.md): roteiro dos testes
+- [`Smart_Parking_PI.md`](Smart_Parking_PI.md): especificação do projeto

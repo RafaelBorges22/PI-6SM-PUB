@@ -1,8 +1,7 @@
 /*
  * >>> Versao para a Arduino IDE <<<
- * Copia de iot/esp32-vaga/src/main.cpp (PlatformIO). Se alterar a logica aqui,
- * replique no main.cpp (e vice-versa). As configuracoes ficam em config.h, nesta pasta.
- * Guia: EXECUCAO-SALA-DE-AULA.md
+ * As configuracoes ficam em config.h, nesta pasta.
+ * Guia: README.md (secao "ESP32 (kit fisico)")
  */
 /*
  * Smart Parking - firmware da vaga
@@ -256,10 +255,11 @@ void loop() {
 
   bool ocupada = (distancia <= LIMITE_OCUPADA_CM);
   const char* status = ocupada ? "OCUPADA" : "LIVRE";
-  digitalWrite(PINO_LED, ocupada ? HIGH : LOW);
+  // LED aceso = vaga LIVRE; apagado = OCUPADA.
+  digitalWrite(PINO_LED, ocupada ? LOW : HIGH);
 
   Serial.printf("Distancia: %.1f cm%s | Status: %s | LED: %s\n", distancia,
-                semEco ? " (sem eco)" : "", status, ocupada ? "ACESO" : "APAGADO");
+                semEco ? " (sem eco)" : "", status, ocupada ? "APAGADO" : "ACESO");
 
   // Publica quando o status muda e, periodicamente, como heartbeat: assim o
   // backend consegue marcar o dispositivo como ONLINE mesmo sem movimentacao.
