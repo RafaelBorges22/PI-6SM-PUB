@@ -60,7 +60,7 @@ class SmartParkingApi(var baseUrl: String) {
     // ------------------------------------------------------------- auth -----
 
     suspend fun login(email: String, senha: String): LoginResponse {
-        val resposta = client.post(url("/api/auth/signin")) {
+        val resposta = client.post(url("/api/auth/login")) {
             contentType(ContentType.Application.Json)
             setBody(LoginRequest(email, senha))
         }
@@ -69,7 +69,7 @@ class SmartParkingApi(var baseUrl: String) {
 
     /** Cadastro publico (sem token): devolve o usuario criado. */
     suspend fun signup(nome: String, email: String, senha: String): Usuario = tratar(
-        client.post(url("/api/auth/signup")) {
+        client.post(url("/api/auth/register")) {
             contentType(ContentType.Application.Json)
             setBody(SignupRequest(nome, email, senha))
         },

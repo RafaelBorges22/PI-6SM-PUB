@@ -55,7 +55,7 @@
   "item": [
     {
       "name": "1. Autenticacao",
-      "description": "POST /api/auth/signin e o unico endpoint publico. Todos os demais exigem o header Authorization: Bearer <token>.",
+      "description": "POST /api/auth/login e o unico endpoint publico. Todos os demais exigem o header Authorization: Bearer <token>.",
       "item": [
         {
           "name": "Login (ADMIN)",
@@ -69,7 +69,7 @@
               "options": { "raw": { "language": "json" } }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/auth/signin",
+              "raw": "{{baseUrl}}/api/auth/login",
               "host": ["{{baseUrl}}"],
               "path": ["api", "auth", "login"]
             },
@@ -114,7 +114,7 @@
               "options": { "raw": { "language": "json" } }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/auth/signin",
+              "raw": "{{baseUrl}}/api/auth/login",
               "host": ["{{baseUrl}}"],
               "path": ["api", "auth", "login"]
             },
@@ -150,7 +150,7 @@
               "options": { "raw": { "language": "json" } }
             },
             "url": {
-              "raw": "{{baseUrl}}/api/auth/signin",
+              "raw": "{{baseUrl}}/api/auth/login",
               "host": ["{{baseUrl}}"],
               "path": ["api", "auth", "login"]
             }

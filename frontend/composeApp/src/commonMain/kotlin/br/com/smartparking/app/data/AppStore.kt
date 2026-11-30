@@ -61,7 +61,7 @@ class AppStore {
         carregarTudo()
     }
 
-    /** Cria a conta em /api/auth/signup (perfil USER) e ja entra com ela. */
+    /** Cria a conta em /api/auth/register (perfil USER) e ja entra com ela. */
     suspend fun cadastrarEEntrar(nome: String, email: String, senha: String): Boolean {
         val criado = executar {
             api.baseUrl = urlApi.trim()

@@ -75,7 +75,7 @@ A base comum fica em `TesteBase.kt`.
 |---|---:|---|
 | `CrudBlocoVagaTest` | 8 | CRUD de Blocos e Vagas (seção 33) |
 | `CrudDispositivoUsuarioTest` | 9 | CRUD de Dispositivos e Usuários (seção 33) |
-| `AutenticacaoTest` | 11 | `/signin`, `/signup`, JWT: sem token → 401, token inválido → 401, USER → 403, ADMIN → 200 (seção 34) |
+| `AutenticacaoTest` | 11 | `/login`, `/register`, JWT: sem token → 401, token inválido → 401, USER → 403, ADMIN → 200 (seção 34) |
 | `LeituraMqttTest` | 9 | Consumo das mensagens MQTT e atualização da vaga (seção 38) |
 | `RequisitosAvaliacaoTest` | 7 | Requisitos da avaliação AV1 (buscas `LIKE` etc.) |
 | `MonitorDispositivosOfflineTest` | 2 | Dispositivo sem comunicação há mais de 90 s → OFFLINE; volta a ONLINE ao publicar |

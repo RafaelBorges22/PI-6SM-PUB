@@ -15,7 +15,7 @@ class AutenticacaoTest : TesteBase() {
     @Test
     fun `login com credenciais validas devolve token e dados do usuario`() {
         mockMvc.perform(
-            post("/api/auth/signin")
+            post("/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(mapOf("email" to EMAIL_ADMIN, "senha" to SENHA))),
         )
@@ -29,7 +29,7 @@ class AutenticacaoTest : TesteBase() {
     @Test
     fun `login com senha errada devolve 401`() {
         mockMvc.perform(
-            post("/api/auth/signin")
+            post("/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(mapOf("email" to EMAIL_ADMIN, "senha" to "senha-errada"))),
         ).andExpect(status().isUnauthorized)
@@ -38,7 +38,7 @@ class AutenticacaoTest : TesteBase() {
     @Test
     fun `login com email inexistente devolve 401`() {
         mockMvc.perform(
-            post("/api/auth/signin")
+            post("/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(mapOf("email" to "ninguem@smartparking.com", "senha" to SENHA))),
         ).andExpect(status().isUnauthorized)

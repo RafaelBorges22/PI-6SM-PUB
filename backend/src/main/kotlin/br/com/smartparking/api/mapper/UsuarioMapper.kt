@@ -24,7 +24,7 @@ class UsuarioMapper {
         ativo = request.ativo,
     )
 
-    /** Autocadastro pelo `/signup`: sempre USER e ativo. */
+    /** Autocadastro pelo `/register`: sempre USER e ativo. */
     fun paraEntidade(request: SignupRequest, senhaHash: String): Usuario = Usuario(
         nome = request.nome.trim(),
         email = request.email.lowercase(),

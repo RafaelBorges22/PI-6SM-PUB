@@ -10,7 +10,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class LoginRequest(val email: String, val senha: String)
 
-/** Cadastro publico em POST /api/auth/signup (o perfil criado e sempre USER). */
+/** Cadastro publico em POST /api/auth/register (o perfil criado e sempre USER). */
 @Serializable
 data class SignupRequest(val nome: String, val email: String, val senha: String)
 

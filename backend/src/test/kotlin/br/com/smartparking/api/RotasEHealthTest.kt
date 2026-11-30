@@ -24,7 +24,7 @@ class RotasEHealthTest : TesteBase() {
 
     @Test
     fun `metodo HTTP nao suportado devolve 405`() {
-        mockMvc.perform(delete("/api/auth/signin").header("Authorization", "Bearer $tokenAdmin"))
+        mockMvc.perform(delete("/api/auth/login").header("Authorization", "Bearer $tokenAdmin"))
             .andExpect(status().isMethodNotAllowed)
             .andExpect(jsonPath("$.status").value(405))
     }

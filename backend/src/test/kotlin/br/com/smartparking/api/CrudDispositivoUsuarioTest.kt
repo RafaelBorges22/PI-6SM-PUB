@@ -238,7 +238,7 @@ class CrudDispositivoUsuarioTest : TesteBase() {
         // Senha em branco no update mantem a senha original.
         assertEquals("maria@smartparking.com", objectMapper.readTree(
             mockMvc.perform(
-                post("/api/auth/signin")
+                post("/api/auth/login")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(json(mapOf("email" to "maria@smartparking.com", "senha" to "senha123"))),
             ).andExpect(status().isOk).andReturn().response.contentAsString,

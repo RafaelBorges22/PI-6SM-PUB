@@ -68,7 +68,7 @@ class SecurityConfig(
             .authorizeHttpRequests { auth ->
                 auth
                     // Rotas publicas de autenticacao; todas as demais exigem token
-                    .requestMatchers(HttpMethod.POST, "/api/auth/signin", "/api/auth/signup").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                     .requestMatchers("/actuator/health", "/error").permitAll()
                     .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()

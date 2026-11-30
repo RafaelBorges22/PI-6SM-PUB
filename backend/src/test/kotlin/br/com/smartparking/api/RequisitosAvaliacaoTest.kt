@@ -8,14 +8,14 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 
-/** Itens da prova AV1: /signup, buscas JPQL com LIKE, novos campos e validacoes. */
+/** Itens da prova AV1: /register, buscas JPQL com LIKE, novos campos e validacoes. */
 @DisplayName("Requisitos da avaliacao AV1")
 class RequisitosAvaliacaoTest : TesteBase() {
 
     @Test
     fun `signup publico cria usuario USER que consegue fazer signin`() {
         mockMvc.perform(
-            post("/api/auth/signup")
+            post("/api/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(mapOf("nome" to "Novo Aluno", "email" to "novo@fatec.sp.gov.br", "senha" to "segredo1"))),
         )
@@ -24,7 +24,7 @@ class RequisitosAvaliacaoTest : TesteBase() {
             .andExpect(jsonPath("$.dataCadastro").isNotEmpty)
 
         mockMvc.perform(
-            post("/api/auth/signin")
+            post("/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(mapOf("email" to "novo@fatec.sp.gov.br", "senha" to "segredo1"))),
         )
@@ -36,7 +36,7 @@ class RequisitosAvaliacaoTest : TesteBase() {
     @Test
     fun `signup com email ja cadastrado devolve 409`() {
         mockMvc.perform(
-            post("/api/auth/signup")
+            post("/api/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(mapOf("nome" to "Outro", "email" to EMAIL_ADMIN, "senha" to "segredo1"))),
         ).andExpect(status().isConflict)
@@ -45,7 +45,7 @@ class RequisitosAvaliacaoTest : TesteBase() {
     @Test
     fun `signup com email invalido e senha curta devolve 400`() {
         mockMvc.perform(
-            post("/api/auth/signup")
+            post("/api/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json(mapOf("nome" to "X", "email" to "nao-e-email", "senha" to "123"))),
         )

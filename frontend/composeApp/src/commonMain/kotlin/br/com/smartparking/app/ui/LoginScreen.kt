@@ -32,8 +32,8 @@ import br.com.smartparking.app.data.nomeDaPlataforma
 import kotlinx.coroutines.launch
 
 /**
- * Tela de login: obtem o token JWT em POST /api/auth/signin. Tambem permite
- * criar uma conta (POST /api/auth/signup) e entrar em seguida.
+ * Tela de login: obtem o token JWT em POST /api/auth/login. Tambem permite
+ * criar uma conta (POST /api/auth/register) e entrar em seguida.
  */
 @Composable
 fun TelaLogin(store: AppStore) {

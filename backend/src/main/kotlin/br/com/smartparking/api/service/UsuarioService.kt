@@ -48,7 +48,7 @@ class UsuarioService(
         return mapper.paraResponse(usuarioRepository.save(usuario))
     }
 
-    /** Autocadastro publico (`POST /api/auth/signup`): o novo usuario recebe sempre o perfil USER. */
+    /** Autocadastro publico (`POST /api/auth/register`): o novo usuario recebe sempre o perfil USER. */
     @Transactional
     fun cadastrar(request: SignupRequest): UsuarioResponse {
         if (usuarioRepository.existsByEmailIgnoreCase(request.email)) {

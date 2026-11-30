@@ -27,9 +27,9 @@
           "pm.collectionVariables.set('ts', `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`);",
           "",
           "// Login automatico como ADMIN quando ainda nao ha token.",
-          "if (!pm.collectionVariables.get('token') && !pm.request.url.toString().includes('/api/auth/signin')) {",
+          "if (!pm.collectionVariables.get('token') && !pm.request.url.toString().includes('/api/auth/login')) {",
           "    pm.sendRequest({",
-          "        url: pm.collectionVariables.get('baseUrl') + '/api/auth/signin',",
+          "        url: pm.collectionVariables.get('baseUrl') + '/api/auth/login',",
           "        method: 'POST',",
           "        header: { 'Content-Type': 'application/json' },",
           "        body: { mode: 'raw', raw: JSON.stringify({ email: pm.collectionVariables.get('adminEmail'), senha: pm.collectionVariables.get('adminSenha') }) }",
@@ -118,7 +118,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/auth/signin",
+            "url": "{{baseUrl}}/api/auth/login",
             "description": "",
             "body": {
               "mode": "raw",

@@ -71,7 +71,7 @@ abstract class TesteBase {
     protected fun autenticar(email: String, senha: String = SENHA): String {
         val corpo = objectMapper.writeValueAsString(mapOf("email" to email, "senha" to senha))
         val resposta = mockMvc.perform(
-            org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/auth/signin")
+            org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/auth/login")
                 .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                 .content(corpo),
         ).andReturn().response.contentAsString

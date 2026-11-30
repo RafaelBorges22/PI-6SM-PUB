@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
 
-/** Corpo de `POST /api/auth/signin`. */
+/** Corpo de `POST /api/auth/login`. */
 data class SigninRequest(
     @field:NotBlank(message = "email e obrigatorio")
     @field:Email(message = "email invalido")
@@ -16,7 +16,7 @@ data class SigninRequest(
     val senha: String,
 )
 
-/** Corpo de `POST /api/auth/signup`: autocadastro, sempre com perfil USER. */
+/** Corpo de `POST /api/auth/register`: autocadastro, sempre com perfil USER. */
 data class SignupRequest(
     @field:NotBlank(message = "nome e obrigatorio")
     @field:Size(max = 120, message = "nome deve ter no maximo 120 caracteres")

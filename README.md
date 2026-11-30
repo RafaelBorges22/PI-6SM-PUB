@@ -17,7 +17,7 @@ tela de lista + formulário no frontend. A autoria de cada parte aparece no hist
 
 | Integrante | Entidades | Também implementou |
 |---|---|---|
-| **Rafael Mascarenhas Borges** | `Usuario`, `Dispositivo` | Autenticação JWT (`/signin`, `/signup`, `AuthService`, `LoginScreen`), consumo das leituras MQTT (`LeituraSensorService`, entidade de apoio `Medicao`, `MedicoesScreen`), firmware do ESP32, infraestrutura Docker, testes unitários e relatório JaCoCo |
+| **Rafael Mascarenhas Borges** | `Usuario`, `Dispositivo` | Autenticação JWT (`/login`, `/register`, `AuthService`, `LoginScreen`), consumo das leituras MQTT (`LeituraSensorService`, entidade de apoio `Medicao`, `MedicoesScreen`), firmware do ESP32, infraestrutura Docker, testes unitários e relatório JaCoCo |
 | **Guilherme Souza Alves** | `Bloco`, `Vaga` | Dashboard de ocupação (`DashboardService`, `DashboardScreen`) |
 
 Arquivos de cada entidade:
@@ -114,7 +114,7 @@ Veículo → HC-SR04 → ESP32 → MQTT → Broker → Spring Boot → PostgreSQ
 | 1b — JPQL com `LIKE` em cada repositório | `repository/BlocoRepository.kt`, `VagaRepository.kt`, `DispositivoRepository.kt`, `UsuarioRepository.kt`, `MedicaoRepository.kt`; rotas `GET /api/<recurso>/buscar` |
 | 1c — Serviços com CRUD | `service/` |
 | 1d — Controllers GET (todos / por id), POST, PUT, DELETE | `web/` |
-| 1e — `/signin` e `/signup` com JWT | `web/AuthController.kt` → `POST /api/auth/signin`, `POST /api/auth/signup` |
+| 1e — `/login` e `/register` com JWT | `web/AuthController.kt` → `POST /api/auth/login`, `POST /api/auth/register` |
 | 1f — Utilitário JWT + Spring Security | `security/JwtUtil.kt`, `security/JwtAuthenticationFilter.kt`, `security/SecurityConfig.kt` |
 | 1g — DTO de request e response + mapper | `web/dto/`, `mapper/` |
 | 1h — ≥ 2 regras de Bean Validation por DTO de request | `web/dto/` (`@NotBlank`, `@Size`, `@Email`, `@Min`, `@PositiveOrZero`, `@DecimalMin`, `@PastOrPresent`, `@Pattern`...) |
@@ -301,6 +301,11 @@ de novo.
 Distância até o limite (`LIMITE_OCUPADA_CM`) → vaga **OCUPADA** (LED apagado); acima dele
 → **LIVRE** (LED aceso).
 
+**Esquema no Wokwi:** [ESP32 - Smart Parking (Versão Física)](https://wokwi.com/projects/481580197751757825)
+mostra a mesma montagem (ESP32 + HC-SR04 + divisor de tensão + LED) e também permite
+simular o firmware sem a placa. Fotos do dispositivo montado na protoboard:
+[`iot/referencia IOT/`](<iot/referencia IOT/>).
+
 Rede do ESP32:
 
 - O ESP32 é outro dispositivo na rede e não enxerga o `localhost` do PC. Com o Mosquitto
@@ -357,8 +362,8 @@ reassina o tópico.
 cd backend && ./gradlew test          # Windows: .\gradlew.bat test
 ```
 
-76 casos de teste (`@Test`) entre testes de integração e de unidade: os 4 CRUDs, `/signin` e
-`/signup`, as buscas `LIKE`, autenticação e autorização JWT, o consumo das mensagens MQTT e o
+76 casos de teste (`@Test`) entre testes de integração e de unidade: os 4 CRUDs, `/login` e
+`/register`, as buscas `LIKE`, autenticação e autorização JWT, o consumo das mensagens MQTT e o
 monitor de sensores offline. Rodam sobre H2 em memória e não precisam de Docker. Ao final, o
 JaCoCo gera o relatório de cobertura em `backend/build/reports/jacoco/test/html/index.html`.
 

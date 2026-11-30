@@ -19,20 +19,20 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import java.net.URI
 
-/** Autenticacao JWT (secao 19 da especificacao). `/signin` e `/signup` sao publicas. */
+/** Autenticacao JWT (secao 19 da especificacao). `/login` e `/register` sao publicas. */
 @RestController
 @RequestMapping("/api/auth")
-@Tag(name = "Autenticacao", description = "Signin, signup e emissao de token JWT")
+@Tag(name = "Autenticacao", description = "Login, registro e emissao de token JWT")
 class AuthController(
     private val authService: AuthService,
     private val usuarioService: UsuarioService,
 ) {
 
-    @PostMapping("/signin")
+    @PostMapping("/login")
     @Operation(summary = "Autentica por email/senha e devolve o token JWT")
     fun signin(@Valid @RequestBody request: SigninRequest): SigninResponse = authService.signin(request)
 
-    @PostMapping("/signup")
+    @PostMapping("/register")
     @Operation(summary = "Cadastra um novo usuario com perfil USER")
     fun signup(@Valid @RequestBody request: SignupRequest): ResponseEntity<UsuarioResponse> {
         val criado = authService.signup(request)
