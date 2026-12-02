@@ -1,0 +1,6 @@
+Projeto no Wokwi (circuito na protoboard e simulacao do firmware):
+https://wokwi.com/projects/482321454821377025
+
+diagram.json  - desenho do circuito (ESP32 DevKit V1 + HC-SR04 + divisor 1k/2k + LED com 100 Ohm)
+libraries.txt - bibliotecas do firmware (PubSubClient e ArduinoJson)
+Firmware      - ../arduino-ide/esp32-vaga/ (esp32-vaga.ino + config.h)

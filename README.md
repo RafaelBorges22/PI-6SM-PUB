@@ -301,7 +301,7 @@ de novo.
 Distância até o limite (`LIMITE_OCUPADA_CM`) → vaga **OCUPADA** (LED apagado); acima dele
 → **LIVRE** (LED aceso).
 
-**Esquema no Wokwi:** [ESP32 - Smart Parking (Versão Física)](https://wokwi.com/projects/481580197751757825)
+**Esquema no Wokwi:** [ESP32 - Smart Parking (Versão Física)](https://wokwi.com/projects/482321454821377025)
 mostra a mesma montagem (ESP32 + HC-SR04 + divisor de tensão + LED) e também permite
 simular o firmware sem a placa. Fotos do dispositivo montado na protoboard:
 [`iot/referencia IOT/`](<iot/referencia IOT/>).

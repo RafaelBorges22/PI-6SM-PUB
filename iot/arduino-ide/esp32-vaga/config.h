@@ -1,7 +1,7 @@
 // Smart Parking - configuracao do dispositivo.
 //
 // Montagem de referencia (Wokwi "ESP32 - Smart Parking (Versao Fisica)"):
-//   https://wokwi.com/projects/481580197751757825
+//   https://wokwi.com/projects/482321454821377025
 //
 //   HC-SR04 VCC  -> 5V da ESP32        HC-SR04 GND -> GND
 //   HC-SR04 TRIG -> GPIO 5
@@ -19,7 +19,7 @@
 // ---------------------------------------------------------------- Wi-Fi -----
 // Rede 2,4 GHz (a ESP32 nao conecta em 5 GHz). No simulador Wokwi use
 // "Wokwi-GUEST", senha "" e canal 6.
-#define WIFI_SSID "Familia Borges 2.4"
+#define WIFI_SSID "SEU-WIFI"  // <<< coloque aqui o nome da rede 2,4 GHz
 #define WIFI_PASSWORD "SENHA-DA-REDE"  // <<< coloque aqui a senha do Wi-Fi
 #define WIFI_CANAL 0  // 0 = procura em todos os canais
 

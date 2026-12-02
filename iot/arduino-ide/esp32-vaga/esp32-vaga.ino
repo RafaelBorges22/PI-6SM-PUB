@@ -8,7 +8,7 @@
  * ESP32 + sensor ultrassonico HC-SR04 + LED de status + MQTT
  *
  * Montagem: Wokwi "ESP32 - Smart Parking (Versao Fisica)"
- *   https://wokwi.com/projects/481580197751757825  (pinos em config.h)
+ *   https://wokwi.com/projects/482321454821377025  (pinos em config.h)
  *
  * Fluxo (secao 11 da especificacao):
  *   Conectar Wi-Fi -> Conectar MQTT -> Ler HC-SR04 -> Calcular distancia
